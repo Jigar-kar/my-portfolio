@@ -118,15 +118,16 @@
       cursor: pointer;
     }
 
-    .hero { padding: 76px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: 56px; }
+    .hero { padding: 64px 0 48px; overflow: hidden; }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 32px; }
+    .hero-copy > div { max-width: 720px; }
     .eyebrow { margin: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
-      max-width: 12ch;
+      max-width: 13ch;
       margin: 12px 0 18px;
       font-family: var(--font-display);
-      font-size: clamp(44px, 5vw, 64px);
+      font-size: clamp(48px, 6vw, 76px);
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.04;
@@ -134,6 +135,264 @@
     .lead { max-width: 58ch; margin-bottom: 0; color: var(--secondary); font-size: 17px; line-height: 1.65; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .landscape {
+      position: relative;
+      height: clamp(390px, 42vw, 570px);
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(180deg, #edf3fa 0%, #bfdbef 42%, #a8d1e6 63%, #b4cf9a 100%);
+      perspective: 1000px;
+    }
+    .landscape::before {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.28), transparent 58%);
+      content: "";
+      pointer-events: none;
+    }
+    .landscape [data-depth] {
+      translate: var(--shift-x, 0px) var(--shift-y, 0px);
+      transition: translate 500ms var(--ease);
+      will-change: translate;
+    }
+    .scene-sun {
+      position: absolute;
+      top: 12%;
+      right: 15%;
+      z-index: 1;
+      width: clamp(52px, 7vw, 88px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #f8e3b2, #eecb89);
+      box-shadow: 0 10px 24px rgba(153, 125, 75, .12);
+    }
+    .scene-cloud {
+      position: absolute;
+      z-index: 1;
+      width: 168px;
+      height: 42px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, .66);
+      filter: drop-shadow(0 8px 12px rgba(85, 131, 157, .08));
+      animation: cloud-drift 34s ease-in-out infinite alternate;
+    }
+    .scene-cloud::before, .scene-cloud::after {
+      position: absolute;
+      bottom: 8px;
+      border-radius: 50%;
+      background: inherit;
+      content: "";
+    }
+    .scene-cloud::before { left: 28px; width: 58px; height: 58px; }
+    .scene-cloud::after { right: 22px; width: 43px; height: 43px; }
+    .scene-cloud--one { top: 26%; left: 12%; }
+    .scene-cloud--two { top: 16%; right: 34%; transform: scale(.66); animation-delay: -12s; }
+    .scene-wordmark {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      z-index: 2;
+      color: rgba(255, 255, 255, .94);
+      font-family: var(--font-sans);
+      font-size: clamp(118px, 22vw, 312px);
+      font-weight: 700;
+      letter-spacing: -.105em;
+      line-height: .72;
+      text-shadow: 0 2px 0 rgba(87, 130, 153, .16), 0 8px 0 rgba(87, 130, 153, .08);
+      white-space: nowrap;
+      transform: translateX(-50%);
+      user-select: none;
+    }
+    .landscape-hill {
+      position: absolute;
+      right: -12%;
+      left: -12%;
+      border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+      transform-origin: center bottom;
+    }
+    .landscape-hill--far {
+      bottom: 22%;
+      z-index: 3;
+      height: 36%;
+      background: linear-gradient(170deg, #a5c5a1 0%, #779c7d 72%);
+      transform: rotate(-3deg);
+    }
+    .landscape-hill--middle {
+      right: -22%;
+      bottom: 8%;
+      z-index: 4;
+      height: 38%;
+      background: linear-gradient(172deg, #9bbd7e 0%, #6c985d 76%);
+      transform: rotate(4deg);
+    }
+    .hostel-model {
+      position: absolute;
+      bottom: 11%;
+      left: 54%;
+      z-index: 5;
+      width: clamp(280px, 34vw, 460px);
+      height: clamp(238px, 28vw, 330px);
+      transform: rotateY(-12deg) rotateX(1deg);
+      transform-style: preserve-3d;
+      animation: scene-reveal 900ms var(--ease) both;
+      animation-delay: 120ms;
+    }
+    .hostel-shadow {
+      position: absolute;
+      right: 4%;
+      bottom: 3%;
+      left: 4%;
+      height: 15%;
+      border-radius: 50%;
+      background: rgba(53, 75, 50, .2);
+      filter: blur(12px);
+      transform: rotate(-3deg);
+    }
+    .hostel-side {
+      position: absolute;
+      right: 7%;
+      bottom: 15%;
+      width: 20%;
+      height: 50%;
+      background: #bca889;
+      clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);
+      box-shadow: inset -14px 0 20px rgba(88, 70, 50, .12);
+    }
+    .hostel-front {
+      position: absolute;
+      bottom: 15%;
+      left: 8%;
+      width: 70%;
+      height: 50%;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(100deg, #f1e4ce 0%, #e3d1b3 100%);
+      box-shadow: inset 0 8px 0 rgba(255,255,255,.28), inset 12px 0 22px rgba(255,255,255,.12);
+    }
+    .hostel-roof {
+      position: absolute;
+      bottom: 61%;
+      left: 3%;
+      z-index: 2;
+      width: 90%;
+      height: 27%;
+      background: linear-gradient(145deg, #9b7955, #72583f 74%);
+      clip-path: polygon(7% 100%, 24% 0, 78% 0, 100% 100%);
+      filter: drop-shadow(0 8px 5px rgba(73, 61, 43, .18));
+    }
+    .hostel-window {
+      position: absolute;
+      top: 18%;
+      width: 16%;
+      height: 33%;
+      border: 5px solid #fff7e8;
+      border-radius: 3px;
+      background: linear-gradient(140deg, #9fc2c0, #6e9a94);
+      box-shadow: inset 0 0 0 1px rgba(45, 80, 77, .12), 0 3px 4px rgba(64, 55, 39, .1);
+    }
+    .hostel-window--one { left: 15%; }
+    .hostel-window--two { left: 42%; }
+    .hostel-window--three { left: 69%; }
+    .hostel-door {
+      position: absolute;
+      right: 39%;
+      bottom: 0;
+      width: 18%;
+      height: 47%;
+      border: 4px solid #fff7e8;
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, #80644c, #9b7955);
+    }
+    .hostel-door::after {
+      position: absolute;
+      right: 12%;
+      bottom: 42%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ead4a5;
+      content: "";
+    }
+    .hostel-porch {
+      position: absolute;
+      right: 29%;
+      bottom: -7%;
+      width: 38%;
+      height: 9%;
+      border-radius: 2px;
+      background: #c5b18f;
+      box-shadow: 0 7px 0 #aa9677;
+    }
+    .hostel-model .hostel-front { z-index: 1; }
+    .hostel-model .hostel-side { z-index: 0; }
+    .hostel-model .hostel-roof { z-index: 2; }
+    .scene-tree {
+      position: absolute;
+      z-index: 4;
+      width: 112px;
+      height: 184px;
+      transform-origin: 50% 100%;
+    }
+    .scene-tree::before {
+      position: absolute;
+      bottom: 0;
+      left: 48%;
+      width: 14px;
+      height: 74px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #806044, #a17b52);
+      content: "";
+    }
+    .scene-tree::after {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      width: 100px;
+      height: 112px;
+      border-radius: 48% 52% 46% 54%;
+      background: radial-gradient(ellipse at 34% 26%, #b8cf89 0%, #8eae70 38%, #648858 78%);
+      box-shadow: 16px 16px 0 -7px #739765, -15px 20px 0 -8px #829f6a, 0 12px 18px rgba(53, 81, 49, .15);
+      transform-origin: 50% 95%;
+      animation: foliage-sway 6s ease-in-out infinite alternate;
+      content: "";
+    }
+    .scene-tree--left { bottom: 12%; left: 18%; transform: scale(.78); }
+    .scene-tree--right { right: 8%; bottom: 15%; transform: scale(.96); }
+    .landscape-hill--front {
+      right: -20%;
+      bottom: -30%;
+      z-index: 6;
+      height: 49%;
+      background: linear-gradient(175deg, #92b56b 0%, #72964f 54%, #597d43 100%);
+      transform: rotate(-2deg);
+    }
+    .scene-path {
+      position: absolute;
+      bottom: -2%;
+      left: 68%;
+      z-index: 7;
+      width: 28%;
+      height: 22%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, #d6c6a5, #c2af8d);
+      clip-path: polygon(38% 0, 63% 0, 100% 100%, 0 100%);
+      transform: translateX(-50%);
+    }
+    .hero-feature-cards { position: relative; z-index: 8; margin-top: -28px; }
+    .hero-feature-cards .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @keyframes cloud-drift {
+      from { translate: -10px 0; }
+      to { translate: 26px 4px; }
+    }
+    @keyframes foliage-sway {
+      from { rotate: -1.5deg; }
+      to { rotate: 1.5deg; }
+    }
+    @keyframes scene-reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
     .cards { display: grid; gap: 12px; }
     .card {
       display: grid;
@@ -253,7 +512,6 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr 0.9fr; gap: 28px; }
       .pricing { grid-template-columns: 1fr; }
       .pricing .price-card { padding: 20px; }
       .amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -284,9 +542,16 @@
       .nav-links > a:not(.btn) { padding: 10px 12px; }
       .nav-links .btn { margin-top: 4px; }
       .hero { padding: 52px 0 32px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       h1 { max-width: 13ch; font-size: clamp(42px, 12vw, 54px); }
       .lead { font-size: 16px; }
+      .hero-copy { padding-bottom: 28px; }
+      .landscape { height: 350px; }
+      .scene-wordmark { bottom: 21%; font-size: clamp(80px, 24vw, 160px); }
+      .hostel-model { bottom: 12%; left: calc(50% - 140px); width: 280px; height: 238px; }
+      .scene-tree--left { left: 3%; }
+      .scene-tree--right { right: -14%; }
+      .scene-path { left: 47%; width: 44%; }
+      .hero-feature-cards .cards { grid-template-columns: 1fr; }
       .section { padding: 34px 0; }
       .section-head { align-items: start; flex-direction: column; gap: 6px; }
       .section-head h2 { font-size: 30px; }
@@ -300,13 +565,20 @@
     }
     @media (max-width: 420px) {
       .amenities { grid-template-columns: 1fr; }
+      .landscape { height: 300px; }
+      .hostel-model { bottom: 10%; left: calc(50% - 125px); width: 250px; height: 220px; }
+      .scene-wordmark { bottom: 23%; font-size: 22vw; }
+      .scene-tree--left { left: -9%; transform: scale(.64); }
+      .scene-tree--right { right: -24%; transform: scale(.72); }
+      .scene-path { left: 47%; }
+      .scene-cloud--two { display: none; }
       .gallery { grid-template-columns: 1fr; grid-template-rows: 220px 170px 170px; }
       .gallery img:first-child { grid-column: auto; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -354,7 +626,7 @@
 
   <main>
   <section class="hero">
-    <div class="container hero-grid">
+    <div class="container hero-copy">
       <div>
         <p class="eyebrow">Student accommodation in Junagadh</p>
         <h1>Room to focus, space to feel at home</h1>
@@ -365,23 +637,49 @@
         </div>
         <p class="note">Contact us to confirm current availability and move-in dates.</p>
       </div>
-      <div>
-        <div class="cards">
-          <div class="card">
-            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
-            <h3>Spacious rooms</h3>
-            <p>Single, double, and triple sharing, with storage and study desks.</p>
-          </div>
-          <div class="card">
-            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-utensils"></use></svg></div>
-            <h3>Meals on site</h3>
-            <p>Vegetarian meals with a rotating weekly menu.</p>
-          </div>
-          <div class="card">
-            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></div>
-            <h3>Security on site</h3>
-            <p>CCTV, a caretaker on duty, and secure access.</p>
-          </div>
+    </div>
+
+    <div class="landscape" aria-hidden="true">
+      <div class="scene-sun" data-depth="0.35"></div>
+      <div class="scene-cloud scene-cloud--one"></div>
+      <div class="scene-cloud scene-cloud--two"></div>
+      <div class="scene-wordmark" data-depth="0.55">Narayan</div>
+      <div class="landscape-hill landscape-hill--far" data-depth="0.75"></div>
+      <div class="landscape-hill landscape-hill--middle" data-depth="1"></div>
+      <div class="scene-tree scene-tree--left" data-depth="1.15"></div>
+      <div class="scene-tree scene-tree--right" data-depth="1.3"></div>
+      <div class="hostel-model" data-depth="1.5">
+        <div class="hostel-shadow"></div>
+        <div class="hostel-side"></div>
+        <div class="hostel-front">
+          <div class="hostel-window hostel-window--one"></div>
+          <div class="hostel-window hostel-window--two"></div>
+          <div class="hostel-window hostel-window--three"></div>
+          <div class="hostel-door"></div>
+          <div class="hostel-porch"></div>
+        </div>
+        <div class="hostel-roof"></div>
+      </div>
+      <div class="landscape-hill landscape-hill--front" data-depth="1.7"></div>
+      <div class="scene-path" data-depth="1.9"></div>
+    </div>
+
+    <div class="container hero-feature-cards">
+      <div class="cards">
+        <div class="card">
+          <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
+          <h3>Spacious rooms</h3>
+          <p>Single, double, and triple sharing, with storage and study desks.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-utensils"></use></svg></div>
+          <h3>Meals on site</h3>
+          <p>Vegetarian meals with a rotating weekly menu.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></div>
+          <h3>Security on site</h3>
+          <p>CCTV, a caretaker on duty, and secure access.</p>
         </div>
       </div>
     </div>
@@ -568,6 +866,32 @@
         toggle.setAttribute('aria-label', 'Open menu');
       }
     });
+
+    const landscape = document.querySelector('.landscape');
+    const sceneLayers = landscape.querySelectorAll('[data-depth]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function resetSceneParallax() {
+      sceneLayers.forEach((layer) => {
+        layer.style.removeProperty('--shift-x');
+        layer.style.removeProperty('--shift-y');
+      });
+    }
+
+    landscape.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch' || prefersReducedMotion.matches) return;
+
+      const bounds = landscape.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+      sceneLayers.forEach((layer) => {
+        const depth = Number(layer.dataset.depth);
+        layer.style.setProperty('--shift-x', `${(x * depth * 18).toFixed(1)}px`);
+        layer.style.setProperty('--shift-y', `${(y * depth * 10).toFixed(1)}px`);
+      });
+    });
+    landscape.addEventListener('pointerleave', resetSceneParallax);
 
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
