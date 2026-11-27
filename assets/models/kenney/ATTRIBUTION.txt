@@ -1,0 +1,16 @@
+These models are from Kenney's Modular Buildings and Nature Kit asset packs.
+Both packs are released under Creative Commons Zero (CC0 1.0); attribution is
+not required, but credit is appreciated.
+
+Official packs:
+- https://kenney.nl/assets/modular-buildings
+- https://kenney.nl/assets/nature-kit
+
+Files included:
+- building-sample-house-a.glb
+- ground_grass.glb
+- plant_bush.glb
+- tree_oak.glb
+
+The GLB files were obtained from the shorepine/kenney GitHub mirror at commit
+3694c6879e487c108f55677be7dd2ca75b07cc3b.
