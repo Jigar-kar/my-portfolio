@@ -4,290 +4,383 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Narayan Boys Hostel • Junagadh</title>
-  <meta name="description" content="Narayan Boys Hostel in Junagadh. Safe, affordable, and student-friendly accommodation with modern amenities near colleges and transit.">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="description" content="Student accommodation in Junagadh with furnished rooms, vegetarian meals, Wi-Fi, and a quiet place to study near colleges and public transport.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <style>
-    :root{
-      --bg:#0b1220;
-      --card:#111a2e;
-      --muted:#93a4bf;
-      --primary:#5ad1ff;
-      --accent:#8b5cff;
-      --ok:#44d49a;
-      --warn:#ffb020;
-      --text:#e9f1ff;
-      --shadow:0 10px 30px rgba(0,0,0,.25);
-      --radius:14px;
-      --radius-sm:10px;
-      --glass:rgba(255,255,255,.06);
-      --gradient:linear-gradient(135deg, var(--primary), var(--accent));
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:Poppins, Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:radial-gradient(1200px 600px at 80% -10%, #14203a 0%, rgba(20,32,58,0) 60%), radial-gradient(900px 500px at -10% 20%, #1b2a4b 0%, rgba(27,42,75,0) 55%), var(--bg);
-      overflow-x:hidden;
-    }
-    a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .container{width:min(1200px, 92%);margin-inline:auto}
-
-    /* Header */
-    header{
-      position:sticky;top:0;z-index:50;
-      background:rgba(11,18,32,.6);
-      backdrop-filter:blur(10px);
-      border-bottom:1px solid rgba(255,255,255,.06);
-    }
-    .nav{
-      display:flex;align-items:center;justify-content:space-between;
-      padding:14px 0;
-    }
-    .brand{
-      display:flex;align-items:center;gap:10px;font-weight:700;
-      letter-spacing:.3px;
-    }
-    .logo{
-      width:36px;height:36px;border-radius:10px;
-      background:var(--gradient);box-shadow:0 6px 14px rgba(90,209,255,.35), inset 0 0 18px rgba(255,255,255,.2);
-      position:relative;overflow:hidden;
-    }
-    .logo:before,.logo:after{
-      content:"";position:absolute;border-radius:50%;
-      background:rgba(255,255,255,.25);filter:blur(6px);
-      animation:float 6s ease-in-out infinite;
-    }
-    .logo:before{width:10px;height:10px;left:6px;top:8px}
-    .logo:after{width:6px;height:6px;right:6px;bottom:8px;animation-delay:1.2s}
-    @keyframes float {
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-5px)}
+    :root {
+      color-scheme: light;
+      --bg: #f5f2e9;
+      --surface: #fffdf8;
+      --surface-raised: #efede4;
+      --line: rgba(37, 48, 39, 0.12);
+      --text: #202820;
+      --secondary: #566257;
+      --muted: #6b756c;
+      --accent: #326449;
+      --accent-hover: #284f39;
+      --positive: #39704e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Newsreader", Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .nav-links{
-      display:flex;gap:20px;align-items:center;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
     }
-    .nav-links a{
-      padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:500;
-      transition:all .25s ease;
-    }
-    .nav-links a:hover{color:var(--text);background:var(--glass)}
-    .btn{
-      padding:10px 14px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;
-      border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);
-      transition:transform .15s ease, box-shadow .25s ease, background .25s ease;
-    }
-    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow);background:rgba(255,255,255,.08)}
-    .btn-primary{
-      background:var(--gradient);border:none;color:#0b0f1c;box-shadow:0 10px 24px rgba(139,92,255,.35), 0 6px 16px rgba(90,209,255,.25);
-    }
-    .menu-toggle{display:none;border:none;background:transparent;color:var(--text);font-size:24px}
-
-    /* Hero */
-    .hero{
-      position:relative;isolation:isolate;overflow:hidden;
-      padding:72px 0 40px;
-    }
-    .hero-grid{
-      display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;
-    }
-    .eyebrow{color:var(--primary);font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
-    h1{
-      margin:8px 0 10px;font-size:44px;line-height:1.12;
-      text-shadow:0 2px 0 rgba(0,0,0,.2);
-    }
-    .lead{color:#b9c7df;line-height:1.7}
-    .hero-cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
-
-    /* Animated shapes */
-    .shapes{
-      position:absolute;inset:0;z-index:-1;pointer-events:none;
-    }
-    .blob{
-      position:absolute;border-radius:50%;filter:blur(30px);opacity:.35;
-      mix-blend-mode:screen;
-      animation:drift 18s ease-in-out infinite;
-    }
-    .blob.a{width:380px;height:380px;background:#5ad1ff33;left:-80px;top:10%}
-    .blob.b{width:300px;height:300px;background:#8b5cff33;right:-60px;top:20%;animation-duration:22s}
-    .blob.c{width:260px;height:260px;background:#44d49a33;left:30%;bottom:-80px;animation-duration:26s}
-    @keyframes drift {
-      0%,100%{transform:translate3d(0,0,0)}
-      50%{transform:translate3d(20px,-18px,0)}
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid rgba(50, 100, 73, 0.42); outline-offset: 3px; }
+    .container { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    /* Cards */
-    .section{padding:40px 0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
-    .card{
-      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
-      transform:translateY(8px);opacity:0;transition:transform .6s ease, opacity .6s ease, box-shadow .25s ease;will-change:transform,opacity;
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 242, 233, 0.96);
     }
-    .card:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
-    .card.reveal{transform:translateY(0);opacity:1}
-    .card h3{margin:8px 0 6px}
-    .muted{color:var(--muted)}
-    .icon{
-      width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-      background:var(--glass);border:1px solid rgba(255,255,255,.1);color:var(--primary);font-size:20px;
-      box-shadow:inset 0 0 18px rgba(90,209,255,.12);
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; }
+    .logo {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fffdf8;
     }
-
-    /* Amenities list */
-    .amenities{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-    .chip{
-      display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;
-      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cfe2ff;
-      transition:transform .15s ease, background .25s ease;
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links > a:not(.btn) {
+      padding: 9px 11px;
+      border-radius: 8px;
+      color: var(--secondary);
+      font-size: 14px;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
     }
-    .chip:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
-    .tick{color:var(--ok)}
-
-    /* Gallery */
-    .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:12px}
-    .gallery img{border-radius:14px;height:100%;object-fit:cover;cursor:pointer;transition:transform .3s ease, filter .3s ease}
-    .gallery img:hover{transform:translateY(-2px) scale(1.01);filter:brightness(1.05)}
-
-    /* Pricing */
-    .pricing{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px
+    .nav-links > a:not(.btn):hover { background: var(--surface-raised); color: var(--text); }
+    .btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+      cursor: pointer;
     }
-    .price-card{
-      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);
-      position:relative;overflow:hidden;transform:translateY(8px);opacity:0;transition:.6s ease;
-    }
-    .price-card.reveal{transform:translateY(0);opacity:1}
-    .badge{
-      position:absolute;top:12px;right:12px;background:var(--gradient);color:#0b0f1c;font-weight:700;
-      padding:6px 10px;border-radius:999px;font-size:12px
-    }
-    .price{
-      font-size:28px;font-weight:700;margin:4px 0 8px;
-      background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent
-    }
-    .list{display:grid;gap:8px;margin:10px 0}
-    .list li{list-style:none;color:#cfe2ff;display:flex;align-items:center;gap:10px}
-
-    /* Contact */
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
-    form{
-      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)
-    }
-    label{font-weight:600;font-size:14px}
-    input, textarea, select{
-      width:100%;margin-top:6px;margin-bottom:10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
-      background:rgba(12,20,38,.6);color:var(--text);outline:none;transition:border .2s ease, background .2s ease;
-    }
-    input:focus, textarea:focus, select:focus{border-color:var(--primary);background:rgba(12,20,38,.85)}
-    textarea{min-height:110px;resize:vertical}
-    .map{
-      border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.1);height:100%;
-      box-shadow:var(--shadow)
+    .btn:hover { border-color: rgba(37, 48, 39, 0.24); background: #f8f6ef; }
+    .btn-primary { border-color: var(--accent); background: var(--accent); color: #fffdf8; }
+    .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
     }
 
-    /* Footer */
-    footer{
-      margin-top:26px;padding:18px 0;color:#a8b7d1;font-size:14px;border-top:1px solid rgba(255,255,255,.08);
-      background:rgba(11,18,32,.4);backdrop-filter:blur(6px)
+    .hero { padding: 76px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: 56px; }
+    .eyebrow { margin: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 12ch;
+      margin: 12px 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+    }
+    .lead { max-width: 58ch; margin-bottom: 0; color: var(--secondary); font-size: 17px; line-height: 1.65; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; gap: 12px; }
+    .card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: start;
+      gap: 3px 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .feature-icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      grid-row: span 2;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--surface-raised);
+      color: var(--accent);
+    }
+    .card h3 { margin: 1px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .card p { grid-column: 2; margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.5; }
+
+    .section { padding: 44px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .section-head > span { color: var(--muted); font-size: 14px; }
+    .sep { height: 1px; margin: 16px 0 20px; background: var(--line); }
+    .muted { color: var(--secondary); }
+    .about-copy { max-width: 78ch; margin-bottom: 18px; color: var(--secondary); }
+    .amenities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .chip {
+      display: flex;
+      min-height: 46px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--secondary);
+      font-size: 14px;
+    }
+    .chip .icon { color: var(--accent); }
+    .tick { color: var(--positive); }
+
+    .gallery { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 164px 164px; gap: 10px; margin-top: 12px; }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 12px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .gallery img:first-child { grid-row: span 2; }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .price-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .price-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+    .price { margin: 0 0 14px; color: var(--accent); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .list { display: grid; gap: 9px; margin: 0 0 20px; padding: 0; }
+    .list li { display: flex; align-items: center; gap: 9px; color: var(--secondary); font-size: 14px; list-style: none; }
+    .list .icon { color: var(--positive); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 16px; margin-top: 16px; }
+    form { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    label { display: block; margin-bottom: 6px; color: var(--text); font-size: 14px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 11px 12px;
+      border: 1px solid rgba(37, 48, 39, 0.18);
+      border-radius: 8px;
+      background: #fffefa;
+      color: var(--text);
+      outline: none;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); background: #fff; }
+    input::placeholder, textarea::placeholder { color: #7a837b; }
+    textarea { min-height: 104px; resize: vertical; }
+    .map { min-height: 420px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; }
+    .contact-details { margin-top: 20px; }
+    .contact-details a:hover { color: var(--accent-hover); }
+
+    footer { margin-top: 26px; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 8px; }
+    .footer-links .btn { min-height: 38px; padding: 8px 12px; font-size: 13px; }
+
+    .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(25, 31, 26, 0.82); }
+    .modal.open { display: flex; }
+    .modal img { max-width: 92vw; max-height: 86vh; border-radius: 12px; }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      cursor: pointer;
     }
 
-    /* Utilities */
-    .section-head{
-      display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr 0.9fr; gap: 28px; }
+      .pricing { grid-template-columns: 1fr; }
+      .pricing .price-card { padding: 20px; }
+      .amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .map, .map iframe { min-height: 360px; }
     }
-    .section-head h2{margin:0}
-    h2{font-size:30px}
-    .sep{height:1px;background:linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,0));margin:14px 0}
-    .note{font-size:13px;color:#b9c7df}
-
-    /* Modal */
-    .modal{
-      position:fixed;inset:0;background:rgba(8,12,22,.7);display:none;align-items:center;justify-content:center;z-index:100
+    @media (max-width: 720px) {
+      .container { width: min(100% - 32px, 560px); }
+      .nav { padding: 10px 0; }
+      .brand { gap: 9px; font-size: 15px; }
+      .logo { width: 36px; height: 36px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        left: 16px;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links > a:not(.btn) { padding: 10px 12px; }
+      .nav-links .btn { margin-top: 4px; }
+      .hero { padding: 52px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      h1 { max-width: 13ch; font-size: clamp(42px, 12vw, 54px); }
+      .lead { font-size: 16px; }
+      .section { padding: 34px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 6px; }
+      .section-head h2 { font-size: 30px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 140px; }
+      .gallery img:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .pricing { gap: 10px; }
+      .price-card { padding: 18px; }
+      .contact-grid { gap: 12px; }
+      form { padding: 18px; }
+      .map, .map iframe { min-height: 300px; }
     }
-    .modal.open{display:flex}
-    .modal img{max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-    .close{
-      position:absolute;top:20px;right:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
-      color:#fff;border-radius:12px;padding:8px 12px;cursor:pointer
+    @media (max-width: 420px) {
+      .amenities { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; grid-template-rows: 220px 170px 170px; }
+      .gallery img:first-child { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-
-    /* Responsive */
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns:1fr}
-      .cards{grid-template-columns:1fr 1fr}
-      .pricing{grid-template-columns:1fr}
-      .gallery{grid-template-columns:1fr 1fr}
-      .amenities{grid-template-columns:1fr 1fr}
-      .contact-grid{grid-template-columns:1fr}
-    }
-    @media (max-width: 720px){
-      .nav-links{display:none;position:absolute;top:58px;right:4%;left:4%;flex-direction:column;background:rgba(11,18,32,.95);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px}
-      .nav-links.open{display:flex}
-      .menu-toggle{display:block}
-      h1{font-size:36px}
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+  <svg class="icon-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7a4 4 0 0 0 4 4v9"/><path d="M7 2v5M11 2v5M7 7h4M16 14v8M16 14a5 5 0 0 0 5-5V2a5 5 0 0 0-5 5z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h3"/><path d="m16 4 2-2 2 2M18 2v5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0M11 15a2 2 0 0 1 2 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-washer" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16M8 4h.01M11 4h.01"/><circle cx="12" cy="14" r="4"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 24 24"><path d="M4 12V5a3 3 0 0 1 6 0v2M3 12h18l-1.5 6a3 3 0 0 1-3 2.3h-7A3 3 0 0 1 6 18zM6 21v1M18 21v1"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="m14 4 6 6M13 5l-8 8M4 14l6 6M3 21l3-1 5-5-4-4-5 5z"/></symbol>
+    <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18M8 4l4 2 4-2M8 20l4-2 4 2M3 10l1-4 4 1M16 17l4 1 1-4M3 14l1 4 4-1M16 7l4-1 1 4"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M6 8h12v4a6 6 0 0 1-12 0z"/></symbol>
+    <symbol id="i-elevator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 2v20M8 7l2-2 2 2M16 17l-2 2-2-2"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m6 17 4-8h4l4 8M10 9l4 8M8 6h3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.7L7.7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l3.1.5a2 2 0 0 1 2.2 2.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </svg>
   <header>
     <div class="container nav">
       <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
+        <div class="logo" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
         <div>Narayan Boys Hostel</div>
       </div>
-      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#amenities">Amenities</a>
         <a href="#gallery">Gallery</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-primary" href="#contact">Book Now</a>
+        <a class="btn btn-primary" href="#contact">Ask about a room</a>
       </nav>
     </div>
   </header>
 
+  <main>
   <section class="hero">
-    <div class="shapes">
-      <div class="blob a"></div>
-      <div class="blob b"></div>
-      <div class="blob c"></div>
-    </div>
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Student accommodation • Junagadh</div>
-        <h1>Comfortable, safe, and modern living for students in the heart of Junagadh</h1>
-        <p class="lead">Narayan Boys Hostel offers spacious rooms, nutritious meals, high-speed Wi‑Fi, and 24/7 security, located close to colleges and public transport.</p>
+        <p class="eyebrow">Student accommodation in Junagadh</p>
+        <h1>Room to focus, space to feel at home</h1>
+        <p class="lead">Narayan Boys Hostel offers furnished rooms, vegetarian meals, high-speed Wi-Fi, and a quiet place to study, close to colleges and public transport.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Enquire Now</a>
-          <a class="btn" href="#amenities">See Amenities</a>
+          <a class="btn btn-primary" href="#contact">Ask about a room</a>
+          <a class="btn" href="#amenities">Explore amenities</a>
         </div>
-        <p class="note">Limited seats available for the upcoming session. Early booking recommended.</p>
+        <p class="note">Contact us to confirm current availability and move-in dates.</p>
       </div>
       <div>
         <div class="cards">
-          <div class="card reveal">
-            <div class="icon">🏠</div>
-            <h3>Spacious Rooms</h3>
-            <p class="muted">Single, double, and triple sharing options with storage and study desks.</p>
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-home"></use></svg></div>
+            <h3>Spacious rooms</h3>
+            <p>Single, double, and triple sharing, with storage and study desks.</p>
           </div>
-          <div class="card reveal">
-            <div class="icon">🍽️</div>
-            <h3>Healthy Meals</h3>
-            <p class="muted">Fresh, hygienic vegetarian meals with weekly menu rotations.</p>
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-utensils"></use></svg></div>
+            <h3>Meals on site</h3>
+            <p>Vegetarian meals with a rotating weekly menu.</p>
           </div>
-          <div class="card reveal">
-            <div class="icon">🛡️</div>
-            <h3>24/7 Security</h3>
-            <p class="muted">CCTV, caretaker on duty, and secure access for peace of mind.</p>
+          <div class="card">
+            <div class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></div>
+            <h3>Security on site</h3>
+            <p>CCTV, a caretaker on duty, and secure access.</p>
           </div>
         </div>
       </div>
@@ -300,11 +393,11 @@
         <h2>About Narayan Boys Hostel</h2>
       </div>
       <div class="sep"></div>
-      <p class="muted">Located in Junagadh, Narayan Boys Hostel is designed for students who value comfort, discipline, and convenience. The property provides well-ventilated rooms, dedicated study zones, and reliable amenities—all at student-friendly prices.</p>
-      <div class="amenities" style="margin-top:14px">
-        <div class="chip"><span class="tick">✔</span> Near major colleges</div>
-        <div class="chip"><span class="tick">✔</span> Transit-friendly location</div>
-        <div class="chip"><span class="tick">✔</span> Quiet study environment</div>
+      <p class="about-copy">Located in Junagadh, Narayan Boys Hostel offers students a practical place to live, study, and stay connected. The property has well-ventilated rooms, dedicated study areas, and everyday amenities.</p>
+      <div class="amenities">
+        <div class="chip"><svg class="icon tick" aria-hidden="true"><use href="#i-check"></use></svg> Near major colleges</div>
+        <div class="chip"><svg class="icon tick" aria-hidden="true"><use href="#i-check"></use></svg> Close to public transport</div>
+        <div class="chip"><svg class="icon tick" aria-hidden="true"><use href="#i-check"></use></svg> Quiet study environment</div>
       </div>
     </div>
   </section>
@@ -313,19 +406,19 @@
     <div class="container">
       <div class="section-head">
         <h2>Amenities</h2>
-        <a class="btn" href="#pricing">View Pricing</a>
+        <a class="btn" href="#pricing">View pricing</a>
       </div>
       <div class="sep"></div>
       <div class="amenities">
-        <div class="chip"><span>📶</span> High-speed Wi‑Fi</div>
-        <div class="chip"><span>🧺</span> Laundry service</div>
-        <div class="chip"><span>🛁</span> Attached bathrooms (select rooms)</div>
-        <div class="chip"><span>🧹</span> Daily housekeeping</div>
-        <div class="chip"><span>❄️</span> Cooler/AC options</div>
-        <div class="chip"><span>🔌</span> Power backup</div>
-        <div class="chip"><span>🛗</span> Elevator access (if applicable)</div>
-        <div class="chip"><span>🅿️</span> Two-wheeler parking</div>
-        <div class="chip"><span>🚰</span> RO drinking water</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-wifi"></use></svg> High-speed Wi-Fi</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-washer"></use></svg> Laundry service</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-bath"></use></svg> Attached bathrooms (select rooms)</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-broom"></use></svg> Daily housekeeping</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-snowflake"></use></svg> Cooler or AC options</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-plug"></use></svg> Power backup</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-elevator"></use></svg> Elevator access (where available)</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-bike"></use></svg> Two-wheeler parking</div>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg> RO drinking water</div>
       </div>
     </div>
   </section>
@@ -339,9 +432,9 @@
       <div class="sep"></div>
       <div class="gallery">
         <!-- Replace src values with real images -->
-        <img src="https://images.unsplash.com/photo-1560185008-b033106af2fb?q=80&w=1200&auto=format&fit=crop" alt="Room interior" class="gallery-img">
-        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Study space" class="gallery-img">
-        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop" alt="Dining area" class="gallery-img">
+        <img src="https://images.unsplash.com/photo-1560185008-b033106af2fb?q=80&w=1200&auto=format&fit=crop" alt="Room interior" class="gallery-img" tabindex="0" role="button">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Study space" class="gallery-img" tabindex="0" role="button">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop" alt="Dining area" class="gallery-img" tabindex="0" role="button">
       </div>
     </div>
   </section>
@@ -349,57 +442,56 @@
   <section id="pricing" class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Rooms & Pricing</h2>
+        <h2>Rooms and pricing</h2>
         <span class="muted">Flexible plans for every student</span>
       </div>
       <div class="sep"></div>
       <div class="pricing">
-        <div class="price-card reveal">
-          <span class="badge">Popular</span>
-          <h3>Double Sharing</h3>
+        <div class="price-card">
+          <h3>Double sharing</h3>
           <div class="price">₹5,500–₹6,500/mo</div>
           <ul class="list">
-            <li>✔ Personal wardrobe</li>
-            <li>✔ Study desk & chair</li>
-            <li>✔ 2 meals + breakfast</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Personal wardrobe</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Study desk and chair</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Two meals and breakfast</li>
           </ul>
-          <a class="btn btn-primary" href="#contact">Book this</a>
+          <a class="btn btn-primary" href="#contact">Ask about this room</a>
         </div>
-        <div class="price-card reveal">
-          <h3>Triple Sharing</h3>
+        <div class="price-card">
+          <h3>Triple sharing</h3>
           <div class="price">₹4,500–₹5,500/mo</div>
           <ul class="list">
-            <li>✔ Budget-friendly</li>
-            <li>✔ Shared storage</li>
-            <li>✔ 2 meals + breakfast</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Lower monthly rate</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Shared storage</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Two meals and breakfast</li>
           </ul>
-          <a class="btn" href="#contact">Enquire</a>
+          <a class="btn" href="#contact">Ask about this room</a>
         </div>
-        <div class="price-card reveal">
-          <h3>Single Occupancy</h3>
+        <div class="price-card">
+          <h3>Single occupancy</h3>
           <div class="price">₹7,500–₹9,000/mo</div>
           <ul class="list">
-            <li>✔ Privacy & comfort</li>
-            <li>✔ Larger wardrobe</li>
-            <li>✔ Optional AC</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Private room</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Larger wardrobe</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Optional AC</li>
           </ul>
-          <a class="btn" href="#contact">Enquire</a>
+          <a class="btn" href="#contact">Ask about this room</a>
         </div>
       </div>
-      <p class="note">Note: Prices are indicative and may vary based on room size, AC/cooler, and meal plans.</p>
+      <p class="note">Indicative rates vary by room size, cooling, and meal plan.</p>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Contact & Location</h2>
-        <span class="muted">We’ll get back within 24 hours</span>
+        <h2>Contact and location</h2>
+        <span>Ask about rooms, meals, and availability</span>
       </div>
       <div class="sep"></div>
       <div class="contact-grid">
         <form id="enquiryForm">
-          <label for="name">Full Name</label>
+          <label for="name">Full name</label>
           <input id="name" name="name" type="text" placeholder="Enter your name" required>
 
           <label for="phone">Phone</label>
@@ -408,17 +500,17 @@
           <label for="email">Email (optional)</label>
           <input id="email" name="email" type="email" placeholder="name@example.com">
 
-          <label for="room">Preferred Room Type</label>
+          <label for="room">Preferred room type</label>
           <select id="room" name="room">
-            <option>Double Sharing</option>
-            <option>Triple Sharing</option>
-            <option>Single Occupancy</option>
+            <option>Double sharing</option>
+            <option>Triple sharing</option>
+            <option>Single occupancy</option>
           </select>
 
           <label for="message">Message</label>
           <textarea id="message" name="message" placeholder="Move-in date, special requests, etc."></textarea>
 
-          <button class="btn btn-primary" type="submit">Submit Enquiry</button>
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
           <p class="note" id="formStatus" role="status" aria-live="polite"></p>
         </form>
         <div class="map">
@@ -434,50 +526,86 @@
       </div>
       <div class="sep"></div>
       <div class="amenities">
-        <div class="chip"><span>📞</span> +91 98765 43210</div>
-        <div class="chip"><span>📧</span> info@narayanhostel.in</div>
-        <div class="chip"><span>📍</span> Junagadh, Gujarat</div>
+        <a class="chip" href="tel:+919876543210"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> +91 98765 43210</a>
+        <a class="chip" href="mailto:info@narayanhostel.in"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> info@narayanhostel.in</a>
+        <div class="chip"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Junagadh, Gujarat</div>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
-    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <div class="container footer-inner">
       <div>© <span id="year"></span> Narayan Boys Hostel, Junagadh</div>
-      <div style="display:flex;gap:10px">
+      <div class="footer-links">
         <a class="btn" href="#about">About</a>
         <a class="btn" href="#contact">Contact</a>
       </div>
     </div>
   </footer>
 
-  <div class="modal" id="modal">
-    <button class="close" id="closeModal">Close ✕</button>
-    <img id="modalImg" alt="Preview">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Gallery image preview">
+    <button class="close" id="closeModal" type="button" aria-label="Close image preview">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <img id="modalImg" alt="">
   </div>
 
   <script>
-    // Current year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile menu toggle
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.getElementById('navLinks');
-    toggle.addEventListener('click',()=>nav.classList.toggle('open'));
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+      }
+    });
 
-    // Smooth reveal on scroll
-    const revealables = document.querySelectorAll('.card, .price-card');
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.classList.add('reveal');
-          io.unobserve(e.target);
-        }
-      })
-    },{threshold:.18});
-    revealables.forEach(el=>io.observe(el));
-
-    // Gallery modal
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
-    const closeModal = document.ge
+    const closeModal = document.getElementById('closeModal');
+    const galleryImages = document.querySelectorAll('.gallery-img');
+    let lastFocusedElement;
+
+    function hideModal() {
+      modal.classList.remove('open');
+      modalImg.removeAttribute('src');
+      lastFocusedElement?.focus();
+    }
+
+    function showModal(image) {
+      lastFocusedElement = image;
+      modalImg.src = image.src;
+      modalImg.alt = image.alt;
+      modal.classList.add('open');
+      closeModal.focus();
+    }
+
+    galleryImages.forEach((image) => {
+      image.addEventListener('click', () => showModal(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          showModal(image);
+        }
+      });
+    });
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) hideModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) hideModal();
+    });
+  </script>
+</body>
+</html>
