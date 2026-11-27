@@ -11,6 +11,7 @@ Files included:
 - ground_grass.glb
 - plant_bush.glb
 - tree_oak.glb
+- Textures/colormap.png (house color map)
 
 The GLB files were obtained from the shorepine/kenney GitHub mirror at commit
 3694c6879e487c108f55677be7dd2ca75b07cc3b.
