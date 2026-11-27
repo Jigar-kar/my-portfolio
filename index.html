@@ -662,17 +662,20 @@
     const status = document.getElementById('sceneStatus');
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const modelPath = 'assets/models/kenney/';
+    const characterPath = `${modelPath}blocky-characters/`;
+    const characterVariants = ['a', 'f', 'k'];
 
     async function createScene() {
       try {
         const loaderUrl = 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
         const [THREE, { GLTFLoader }] = await Promise.all([import('three'), import(loaderUrl)]);
         const loader = new GLTFLoader();
-        const [houseAsset, treeAsset, bushAsset, grassAsset] = await Promise.all([
+        const [houseAsset, treeAsset, bushAsset, grassAsset, studentAssets] = await Promise.all([
           loader.loadAsync(`${modelPath}building-sample-house-a.glb`),
           loader.loadAsync(`${modelPath}tree_oak.glb`),
           loader.loadAsync(`${modelPath}plant_bush.glb`),
-          loader.loadAsync(`${modelPath}ground_grass.glb`)
+          loader.loadAsync(`${modelPath}ground_grass.glb`),
+          Promise.all(characterVariants.map((variant) => loader.loadAsync(`${characterPath}character-${variant}.glb`)))
         ]);
 
         const scene = new THREE.Scene();
@@ -733,6 +736,27 @@
         });
         scene.add(house);
 
+        const characterMixers = [];
+        for (const [index, [x, z]] of [[3.2, 2.1], [4.35, 2.8], [5.35, 1.65]].entries()) {
+          const asset = studentAssets[index];
+          const student = fitModel(asset.scene, 1.8 - index * 0.08);
+          student.position.x = x;
+          student.position.z = z;
+          student.traverse((part) => {
+            if (part.isMesh) {
+              part.castShadow = true;
+              part.receiveShadow = true;
+            }
+          });
+          scene.add(student);
+
+          const idleAnimation = asset.animations.find(({ name }) => name === 'idle');
+          if (!idleAnimation) throw new Error(`Missing idle animation for character-${characterVariants[index]}.`);
+          const mixer = new THREE.AnimationMixer(student);
+          mixer.clipAction(idleAnimation).play();
+          characterMixers.push(mixer);
+        }
+
         const trees = [];
         for (const [x, z, size] of [[-3.1, -0.4, 2.8], [3.2, -0.8, 2.5]]) {
           const tree = fitModel(treeAsset.scene.clone(true), size);
@@ -776,6 +800,7 @@
         const cameraBase = new THREE.Vector3(7.5, 5.1, 9.4);
         const pointerOffset = { x: 0, y: 0 };
         let frameId = null;
+        let previousFrameTime = null;
 
         function resize() {
           const { width, height } = landscape.getBoundingClientRect();
@@ -790,6 +815,8 @@
           frameId = null;
           const seconds = time * 0.001;
           const motionScale = motionPreference.matches ? 0 : 1;
+          const delta = previousFrameTime === null ? 0 : Math.min((time - previousFrameTime) / 1000, 0.05);
+          previousFrameTime = time;
           camera.position.set(
             cameraBase.x + Math.sin(seconds * 0.24) * 0.22 * motionScale + pointerOffset.x * 0.55,
             cameraBase.y + pointerOffset.y * 0.32,
@@ -799,6 +826,7 @@
           trees.forEach((tree, index) => {
             tree.rotation.z = Math.sin(seconds * 0.8 + index * 1.7) * 0.012 * motionScale;
           });
+          characterMixers.forEach((mixer) => mixer.update(delta * motionScale));
           renderer.render(scene, camera);
           if (!motionPreference.matches) frameId = window.requestAnimationFrame(render);
           else frameId = null;

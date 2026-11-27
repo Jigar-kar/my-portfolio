@@ -5,6 +5,7 @@ not required, but credit is appreciated.
 Official packs:
 - https://kenney.nl/assets/modular-buildings
 - https://kenney.nl/assets/nature-kit
+- https://kenney.nl/assets/blocky-characters
 
 Files included:
 - building-sample-house-a.glb
@@ -12,6 +13,9 @@ Files included:
 - plant_bush.glb
 - tree_oak.glb
 - Textures/colormap.png (house color map)
+- blocky-characters/character-a.glb and blocky-characters/Textures/texture-a.png
+- blocky-characters/character-f.glb and blocky-characters/Textures/texture-f.png
+- blocky-characters/character-k.glb and blocky-characters/Textures/texture-k.png
 
-The GLB files were obtained from the shorepine/kenney GitHub mirror at commit
+The GLB files and textures were obtained from the shorepine/kenney GitHub mirror at commit
 3694c6879e487c108f55677be7dd2ca75b07cc3b.
