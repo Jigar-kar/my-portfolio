@@ -158,8 +158,11 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      opacity: 0;
       touch-action: pan-y;
+      transition: opacity 480ms var(--ease);
     }
+    .landscape.is-ready .scene-canvas { opacity: 1; }
     .hero-feature-cards { margin-top: 24px; }
     .hero-feature-cards .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .scene-status {
@@ -204,6 +207,12 @@
     .card p { grid-column: 2; margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.5; }
 
     .section { padding: 48px 0; }
+    .section.will-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+    }
+    .section.will-reveal.is-visible { opacity: 1; transform: translateY(0); }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
     .section-head h2 {
       margin: 0;
@@ -645,6 +654,21 @@
       }
     });
 
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+      document.querySelectorAll('main > .section').forEach((section) => {
+        section.classList.add('will-reveal');
+        sectionObserver.observe(section);
+      });
+    }
+
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
     const closeModal = document.getElementById('closeModal');
@@ -840,6 +864,7 @@
 
         window.addEventListener('resize', resize, { passive: true });
         resize();
+        landscape.classList.add('is-ready');
         status.textContent = '';
       } catch (error) {
         console.error('Unable to load the 3D hero scene.', error);
