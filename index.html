@@ -152,6 +152,7 @@
       border: 1px solid var(--line);
       border-radius: 20px;
       background: #e9ebdf;
+      box-shadow: 0 16px 40px rgba(37, 48, 39, 0.08);
     }
     .scene-canvas {
       position: absolute;
@@ -163,6 +164,21 @@
       transition: opacity 480ms var(--ease);
     }
     .landscape.is-ready .scene-canvas { opacity: 1; }
+    .scene-location {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 254, 250, 0.94);
+      color: var(--secondary);
+      font-size: 13px;
+    }
     .hero-feature-cards { margin-top: 24px; }
     .hero-feature-cards .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .scene-status {
@@ -184,6 +200,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
+      box-shadow: 0 1px 2px rgba(37, 48, 39, 0.04);
       transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
     @media (hover: hover) {
@@ -207,6 +224,7 @@
     .card p { grid-column: 2; margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.5; }
 
     .section { padding: 48px 0; }
+    #amenities { border-block: 1px solid var(--line); background: var(--surface-raised); }
     .section.will-reveal {
       opacity: 0;
       transform: translateY(12px);
@@ -273,7 +291,17 @@
     }
 
     .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-    .price-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(37, 48, 39, 0.04);
+    }
+    .price-card .btn { margin-top: auto; }
     .price-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
     .price { margin: 0 0 16px; color: var(--accent); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .list { display: grid; gap: 8px; margin: 0 0 24px; padding: 0; }
@@ -281,7 +309,13 @@
     .list .icon { color: var(--positive); }
 
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 24px; margin-top: 16px; }
-    form { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    form {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(37, 48, 39, 0.04);
+    }
     label { display: block; margin-bottom: 8px; color: var(--text); font-size: 14px; font-weight: 600; }
     input, textarea, select {
       width: 100%;
@@ -294,7 +328,11 @@
       outline: none;
       transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); background: #fff; }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(50, 100, 73, 0.14);
+    }
     input::placeholder, textarea::placeholder { color: #7a837b; }
     textarea { min-height: 112px; resize: vertical; }
     .map { min-height: 400px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); }
@@ -447,6 +485,7 @@
 
       <div class="landscape">
         <canvas class="scene-canvas" id="hostelScene" role="img" aria-label="A 3D view of a hostel courtyard with a stone path, trees, and students."></canvas>
+        <div class="scene-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>Junagadh, Gujarat</div>
         <p class="scene-status" id="sceneStatus" role="status" aria-live="polite">Loading 3D scene...</p>
       </div>
     </div>
