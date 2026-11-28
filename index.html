@@ -11,12 +11,12 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f2e9;
-      --surface: #fffdf8;
-      --surface-raised: #efede4;
-      --line: rgba(37, 48, 39, 0.12);
-      --text: #202820;
-      --secondary: #566257;
+      --bg: #f7f5ef;
+      --surface: #fffefa;
+      --surface-raised: #efeee7;
+      --line: rgba(37, 48, 39, 0.1);
+      --text: #232922;
+      --secondary: #59645b;
       --muted: #6b756c;
       --accent: #326449;
       --accent-hover: #284f39;
@@ -63,9 +63,9 @@
       top: 0;
       z-index: 50;
       border-bottom: 1px solid var(--line);
-      background: rgba(245, 242, 233, 0.96);
+      background: rgba(247, 245, 239, 0.96);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; }
     .brand { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; }
     .logo {
       display: grid;
@@ -78,7 +78,7 @@
     }
     .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-links > a:not(.btn) {
-      padding: 9px 11px;
+      padding: 8px 12px;
       border-radius: 8px;
       color: var(--secondary);
       font-size: 14px;
@@ -107,8 +107,8 @@
     .btn-primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
     .menu-toggle {
       display: none;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--line);
@@ -118,37 +118,37 @@
       cursor: pointer;
     }
 
-    .hero { padding: 64px 0 48px; overflow: hidden; }
-    .hero-copy { position: relative; z-index: 2; padding-bottom: 32px; }
-    .hero-copy > div { max-width: 720px; }
+    .hero { padding: 40px 0 48px; }
+    .hero-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-copy { padding: 24px 0; }
+    .hero-copy > div { max-width: 560px; }
     .eyebrow { margin: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
-      max-width: 13ch;
-      margin: 12px 0 18px;
+      max-width: 12ch;
+      margin: 12px 0 20px;
       font-family: var(--font-display);
-      font-size: clamp(48px, 6vw, 76px);
+      font-size: clamp(48px, 5.4vw, 68px);
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.04;
     }
     .lead { max-width: 58ch; margin-bottom: 0; color: var(--secondary); font-size: 17px; line-height: 1.65; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .note { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
     .landscape {
       position: relative;
-      height: clamp(390px, 42vw, 570px);
+      height: clamp(360px, 38vw, 480px);
       overflow: hidden;
       isolation: isolate;
-      background: radial-gradient(ellipse at 52% 72%, #e8eedb 0%, #dce9e9 42%, #cbdde6 100%);
-    }
-    .landscape::before {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: linear-gradient(180deg, rgba(255,255,255,.32), transparent 58%);
-      content: "";
-      pointer-events: none;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #e9ebdf;
     }
     .scene-canvas {
       position: absolute;
@@ -157,24 +157,24 @@
       height: 100%;
       touch-action: pan-y;
     }
-    .hero-feature-cards { position: relative; z-index: 8; margin-top: -28px; }
+    .hero-feature-cards { margin-top: 24px; }
     .hero-feature-cards .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .scene-status {
       position: absolute;
-      inset: auto 16px 12px;
+      inset: auto 16px 16px;
       z-index: 1;
       margin: 0;
       color: var(--secondary);
       font-size: 13px;
       text-align: center;
     }
-    .cards { display: grid; gap: 12px; }
+    .cards { display: grid; gap: 16px; }
     .card {
       display: grid;
       grid-template-columns: 44px 1fr;
       align-items: start;
-      gap: 3px 16px;
-      padding: 18px;
+      gap: 4px 16px;
+      padding: 20px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
@@ -187,12 +187,12 @@
       place-items: center;
       border-radius: 12px;
       background: var(--surface-raised);
-      color: var(--accent);
+      color: var(--secondary);
     }
-    .card h3 { margin: 1px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .card h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
     .card p { grid-column: 2; margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.5; }
 
-    .section { padding: 44px 0; }
+    .section { padding: 48px 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
     .section-head h2 {
       margin: 0;
@@ -203,51 +203,51 @@
       line-height: 1.15;
     }
     .section-head > span { color: var(--muted); font-size: 14px; }
-    .sep { height: 1px; margin: 16px 0 20px; background: var(--line); }
+    .sep { height: 1px; margin: 16px 0 24px; background: var(--line); }
     .muted { color: var(--secondary); }
-    .about-copy { max-width: 78ch; margin-bottom: 18px; color: var(--secondary); }
-    .amenities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .about-copy { max-width: 78ch; margin-bottom: 20px; color: var(--secondary); }
+    .amenities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
     .chip {
       display: flex;
-      min-height: 46px;
+      min-height: 48px;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 12px;
+      padding: 12px 16px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--secondary);
       font-size: 14px;
     }
-    .chip .icon { color: var(--accent); }
+    .chip .icon { color: var(--secondary); }
     .tick { color: var(--positive); }
 
-    .gallery { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 164px 164px; gap: 10px; margin-top: 12px; }
+    .gallery { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 168px 168px; gap: 12px; margin-top: 16px; }
     .gallery img {
       width: 100%;
       height: 100%;
       min-height: 0;
-      border-radius: 12px;
+      border-radius: 16px;
       object-fit: cover;
       cursor: zoom-in;
     }
     .gallery img:first-child { grid-row: span 2; }
 
-    .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
-    .price-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .price-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .price-card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
-    .price { margin: 0 0 14px; color: var(--accent); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .list { display: grid; gap: 9px; margin: 0 0 20px; padding: 0; }
-    .list li { display: flex; align-items: center; gap: 9px; color: var(--secondary); font-size: 14px; list-style: none; }
+    .price { margin: 0 0 16px; color: var(--accent); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .list { display: grid; gap: 8px; margin: 0 0 24px; padding: 0; }
+    .list li { display: flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 14px; list-style: none; }
     .list .icon { color: var(--positive); }
 
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 16px; margin-top: 16px; }
-    form { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    label { display: block; margin-bottom: 6px; color: var(--text); font-size: 14px; font-weight: 600; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 24px; margin-top: 16px; }
+    form { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    label { display: block; margin-bottom: 8px; color: var(--text); font-size: 14px; font-weight: 600; }
     input, textarea, select {
       width: 100%;
-      margin: 0 0 14px;
-      padding: 11px 12px;
+      margin: 0 0 16px;
+      padding: 12px;
       border: 1px solid rgba(37, 48, 39, 0.18);
       border-radius: 8px;
       background: #fffefa;
@@ -257,16 +257,16 @@
     }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); background: #fff; }
     input::placeholder, textarea::placeholder { color: #7a837b; }
-    textarea { min-height: 104px; resize: vertical; }
-    .map { min-height: 420px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); }
-    .map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; }
-    .contact-details { margin-top: 20px; }
+    textarea { min-height: 112px; resize: vertical; }
+    .map { min-height: 400px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: 400px; border: 0; }
+    .contact-details { margin-top: 24px; }
     .contact-details a:hover { color: var(--accent-hover); }
 
-    footer { margin-top: 26px; padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer { margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .footer-links { display: flex; gap: 8px; }
-    .footer-links .btn { min-height: 38px; padding: 8px 12px; font-size: 13px; }
+    .footer-links .btn { min-height: 40px; padding: 8px 12px; font-size: 13px; }
 
     .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(25, 31, 26, 0.82); }
     .modal.open { display: flex; }
@@ -276,8 +276,8 @@
       top: 20px;
       right: 20px;
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 9px;
@@ -288,15 +288,15 @@
 
     @media (max-width: 980px) {
       .pricing { grid-template-columns: 1fr; }
-      .pricing .price-card { padding: 20px; }
+      .pricing .price-card { padding: 24px; }
       .amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contact-grid { grid-template-columns: 1fr; }
-      .map, .map iframe { min-height: 360px; }
+      .map, .map iframe { min-height: 368px; }
     }
     @media (max-width: 720px) {
       .container { width: min(100% - 32px, 560px); }
-      .nav { padding: 10px 0; }
-      .brand { gap: 9px; font-size: 15px; }
+      .nav { padding: 12px 0; }
+      .brand { gap: 8px; font-size: 15px; }
       .logo { width: 36px; height: 36px; }
       .menu-toggle { display: inline-flex; }
       .nav-links {
@@ -308,35 +308,36 @@
         align-items: stretch;
         flex-direction: column;
         gap: 4px;
-        padding: 10px;
+        padding: 12px;
         border: 1px solid var(--line);
         border-radius: 12px;
         background: var(--surface);
       }
       .nav-links.open { display: flex; }
-      .nav-links > a:not(.btn) { padding: 10px 12px; }
+      .nav-links > a:not(.btn) { padding: 12px; }
       .nav-links .btn { margin-top: 4px; }
-      .hero { padding: 52px 0 32px; }
-      h1 { max-width: 13ch; font-size: clamp(42px, 12vw, 54px); }
+      .hero { padding: 32px 0; }
+      .hero-stage { grid-template-columns: 1fr; gap: 24px; }
+      .hero-copy { padding: 0; }
+      h1 { max-width: 12ch; font-size: clamp(40px, 11vw, 48px); }
       .lead { font-size: 16px; }
-      .hero-copy { padding-bottom: 28px; }
-      .landscape { height: 350px; }
+      .landscape { height: clamp(280px, 78vw, 360px); }
       .hero-feature-cards .cards { grid-template-columns: 1fr; }
-      .section { padding: 34px 0; }
-      .section-head { align-items: start; flex-direction: column; gap: 6px; }
-      .section-head h2 { font-size: 30px; }
-      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 140px; }
+      .section { padding: 32px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 8px; }
+      .section-head h2 { font-size: 32px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 144px; }
       .gallery img:first-child { grid-column: 1 / -1; grid-row: auto; }
-      .pricing { gap: 10px; }
-      .price-card { padding: 18px; }
-      .contact-grid { gap: 12px; }
-      form { padding: 18px; }
-      .map, .map iframe { min-height: 300px; }
+      .pricing { gap: 12px; }
+      .price-card { padding: 20px; }
+      .contact-grid { gap: 16px; }
+      form { padding: 20px; }
+      .map, .map iframe { min-height: 304px; }
     }
     @media (max-width: 420px) {
       .amenities { grid-template-columns: 1fr; }
-      .landscape { height: 300px; }
-      .gallery { grid-template-columns: 1fr; grid-template-rows: 220px 170px 170px; }
+      .landscape { height: 280px; }
+      .gallery { grid-template-columns: 1fr; grid-template-rows: 216px 160px 160px; }
       .gallery img:first-child { grid-column: auto; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
@@ -390,22 +391,24 @@
 
   <main>
   <section class="hero">
-    <div class="container hero-copy">
-      <div>
-        <p class="eyebrow">Student accommodation in Junagadh</p>
-        <h1>Room to focus, space to feel at home</h1>
-        <p class="lead">Narayan Boys Hostel offers furnished rooms, vegetarian meals, high-speed Wi-Fi, and a quiet place to study, close to colleges and public transport.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Ask about a room</a>
-          <a class="btn" href="#amenities">Explore amenities</a>
+    <div class="container hero-stage">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Student accommodation in Junagadh</p>
+          <h1>A practical home base for students in Junagadh</h1>
+          <p class="lead">Narayan Boys Hostel offers furnished rooms, vegetarian meals, high-speed Wi-Fi, and a quiet place to study, close to colleges and public transport.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Ask about a room</a>
+            <a class="btn" href="#amenities">Explore amenities</a>
+          </div>
+          <p class="note">Contact us to confirm current availability and move-in dates.</p>
         </div>
-        <p class="note">Contact us to confirm current availability and move-in dates.</p>
       </div>
-    </div>
 
-    <div class="landscape">
-      <canvas class="scene-canvas" id="hostelScene" role="img" aria-label="Animated 3D scene of a house with trees in a courtyard."></canvas>
-      <p class="scene-status" id="sceneStatus" role="status" aria-live="polite">Loading 3D scene...</p>
+      <div class="landscape">
+        <canvas class="scene-canvas" id="hostelScene" role="img" aria-label="A 3D view of a hostel courtyard with a stone path, trees, and students."></canvas>
+        <p class="scene-status" id="sceneStatus" role="status" aria-live="polite">Loading 3D scene...</p>
+      </div>
     </div>
 
     <div class="container hero-feature-cards">
@@ -469,14 +472,14 @@
     <div class="container">
       <div class="section-head">
         <h2>Gallery</h2>
-        <span class="muted">Tap an image to enlarge</span>
+        <span class="muted">Illustrative photos · Select an image to enlarge</span>
       </div>
       <div class="sep"></div>
       <div class="gallery">
         <!-- Replace src values with real images -->
-        <img src="https://images.unsplash.com/photo-1560185008-b033106af2fb?q=80&w=1200&auto=format&fit=crop" alt="Room interior" class="gallery-img" tabindex="0" role="button">
-        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Study space" class="gallery-img" tabindex="0" role="button">
-        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop" alt="Dining area" class="gallery-img" tabindex="0" role="button">
+        <img src="https://images.unsplash.com/photo-1560185008-b033106af2fb?q=80&w=1200&auto=format&fit=crop" alt="Illustrative room interior" class="gallery-img" tabindex="0" role="button">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop" alt="Illustrative study space" class="gallery-img" tabindex="0" role="button">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop" alt="Illustrative dining area" class="gallery-img" tabindex="0" role="button">
       </div>
     </div>
   </section>
@@ -660,7 +663,6 @@
     const landscape = document.querySelector('.landscape');
     const canvas = document.getElementById('hostelScene');
     const status = document.getElementById('sceneStatus');
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const modelPath = 'assets/models/kenney/';
     const characterPath = `${modelPath}blocky-characters/`;
     const characterVariants = ['a', 'f', 'k'];
@@ -736,7 +738,6 @@
         });
         scene.add(house);
 
-        const characterMixers = [];
         for (const [index, [x, z]] of [[3.2, 2.1], [4.35, 2.8], [5.35, 1.65]].entries()) {
           const asset = studentAssets[index];
           const student = fitModel(asset.scene, 1.8 - index * 0.08);
@@ -749,15 +750,8 @@
             }
           });
           scene.add(student);
-
-          const idleAnimation = asset.animations.find(({ name }) => name === 'idle');
-          if (!idleAnimation) throw new Error(`Missing idle animation for character-${characterVariants[index]}.`);
-          const mixer = new THREE.AnimationMixer(student);
-          mixer.clipAction(idleAnimation).play();
-          characterMixers.push(mixer);
         }
 
-        const trees = [];
         for (const [x, z, size] of [[-3.1, -0.4, 2.8], [3.2, -0.8, 2.5]]) {
           const tree = fitModel(treeAsset.scene.clone(true), size);
           tree.position.x = x;
@@ -769,7 +763,6 @@
             part.material = part.material.clone();
             part.material.color.set(part.material.name === 'woodBark' ? 0x806044 : 0x83a96b);
           });
-          trees.push(tree);
           scene.add(tree);
         }
 
@@ -798,9 +791,6 @@
 
         const lookTarget = new THREE.Vector3(0, 0.95, 0);
         const cameraBase = new THREE.Vector3(7.5, 5.1, 9.4);
-        const pointerOffset = { x: 0, y: 0 };
-        let frameId = null;
-        let previousFrameTime = null;
 
         function resize() {
           const { width, height } = landscape.getBoundingClientRect();
@@ -808,50 +798,17 @@
           renderer.setSize(width, height, false);
           camera.aspect = width / height;
           camera.updateProjectionMatrix();
-          if (motionPreference.matches) render(performance.now());
+          render();
         }
 
-        function render(time) {
-          frameId = null;
-          const seconds = time * 0.001;
-          const motionScale = motionPreference.matches ? 0 : 1;
-          const delta = previousFrameTime === null ? 0 : Math.min((time - previousFrameTime) / 1000, 0.05);
-          previousFrameTime = time;
-          camera.position.set(
-            cameraBase.x + Math.sin(seconds * 0.24) * 0.22 * motionScale + pointerOffset.x * 0.55,
-            cameraBase.y + pointerOffset.y * 0.32,
-            cameraBase.z
-          );
+        function render() {
+          camera.position.copy(cameraBase);
           camera.lookAt(lookTarget);
-          trees.forEach((tree, index) => {
-            tree.rotation.z = Math.sin(seconds * 0.8 + index * 1.7) * 0.012 * motionScale;
-          });
-          characterMixers.forEach((mixer) => mixer.update(delta * motionScale));
           renderer.render(scene, camera);
-          if (!motionPreference.matches) frameId = window.requestAnimationFrame(render);
-          else frameId = null;
         }
 
-        landscape.addEventListener('pointermove', (event) => {
-          if (event.pointerType === 'touch' || motionPreference.matches) return;
-          const bounds = landscape.getBoundingClientRect();
-          pointerOffset.x = (event.clientX - bounds.left) / bounds.width - 0.5;
-          pointerOffset.y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        });
-        landscape.addEventListener('pointerleave', () => {
-          pointerOffset.x = 0;
-          pointerOffset.y = 0;
-        });
         window.addEventListener('resize', resize, { passive: true });
-        motionPreference.addEventListener('change', () => {
-          if (frameId !== null) window.cancelAnimationFrame(frameId);
-          frameId = null;
-          if (motionPreference.matches) render(performance.now());
-          else frameId = window.requestAnimationFrame(render);
-        });
-
         resize();
-        if (!motionPreference.matches) frameId = window.requestAnimationFrame(render);
         status.textContent = '';
       } catch (error) {
         console.error('Unable to load the 3D hero scene.', error);
